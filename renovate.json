@@ -1,6 +1,41 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "local>rtbhouse-apps/renovate-config-public"
+    "config:base",
+    "group:all",
+    ":automergeDisabled",
+    ":combinePatchMinorReleases",
+    ":ignoreUnstable",
+    ":labels(dependencies,bot)",
+    ":preserveSemverRanges",
+    ":prHourlyLimit4",
+    ":rebaseStalePrs",
+    ":semanticCommits",
+    ":separateMajorReleases",
+    ":timezone(Europe/Warsaw)"
+  ],
+  "configMigration": true,
+  "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
+  "schedule": ["* 0-5 1-7,15-22 * 4"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 8-14,23-29 * 4"]
+  },
+  "reviewersFromCodeOwners": true,
+  "docker": {
+    "managerBranchPrefix": "docker-",
+    "commitMessagePrefix": "chore(deps): [DOCKER]"
+  },
+  "python": {
+    "managerBranchPrefix": "python-",
+    "commitMessagePrefix": "chore(deps): [PYTHON]"
+  },
+  "packageRules": [
+    {
+      "managers": ["github-actions"],
+      "managerBranchPrefix": "gha-",
+      "commitMessagePrefix": "chore(deps): [GHA]"
+    }
   ]
 }

@@ -1,9 +1,9 @@
 [project]
 name = "rtbhouse-sdk"
-version = "16.1.1"
+version = "17.0.0"
 description = "RTB House SDK"
 authors = [{ name = "RTB House Apps Team", email = "apps@rtbhouse.com" }]
-requires-python = ">=3.10, <4.0"
+requires-python = ">=3.11, <4.0"
 readme = "README.rst"
 license = "MIT"
 classifiers = [
@@ -13,7 +13,6 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -59,7 +58,7 @@ build-backend = "hatchling.build"
 
 [tool.black]
 line-length = 120
-target-version = ["py310", "py311", "py312", "py313"]
+target-version = ["py311", "py312", "py313"]
 
 [tool.coverage.run]
 branch = true
@@ -73,7 +72,7 @@ line_length = 120
 profile = "black"
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 
@@ -84,7 +83,7 @@ warn_required_dynamic_aliases = false
 warn_untyped_fields = true
 
 [tool.pylint.main]
-py-version = "3.10"
+py-version = "3.11"
 load-plugins = """
     pylint.extensions.check_elif,
     pylint.extensions.confusing_elif,

@@ -8,7 +8,7 @@ from collections.abc import AsyncGenerator, AsyncIterable, Awaitable, Callable, 
 from datetime import date, timedelta
 from json import JSONDecodeError
 from types import TracebackType
-from typing import Any
+from typing import Any, Self
 
 import httpx
 
@@ -90,7 +90,7 @@ class Client:
     def close(self) -> None:
         self._httpx_client.close()
 
-    def __enter__(self) -> "Client":
+    def __enter__(self) -> Self:
         self._httpx_client.__enter__()
         return self
 
@@ -364,7 +364,7 @@ class AsyncClient:
     async def close(self) -> None:
         await self._httpx_client.aclose()
 
-    async def __aenter__(self) -> "AsyncClient":
+    async def __aenter__(self) -> Self:
         await self._httpx_client.__aenter__()
         return self
 

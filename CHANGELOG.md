@@ -1,3 +1,6 @@
+# v17.0.0
+- [breaking change] dropped support for python 3.10 (which is end-of-life), please use python 3.11+
+
 # v16.1.1
 - migrated build tooling from Poetry to uv; package metadata now declares the MIT licence consistently
 
